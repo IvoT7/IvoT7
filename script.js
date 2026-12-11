@@ -1,52 +1,36 @@
-// Portfolio interactions: header state, mobile menu, stock ledger demo, contact form.
+// Portfolio interactions: day/dusk sun, stockroom demo, skill filter, contact form.
 (function () {
     "use strict";
+    var $ = function (id) { return document.getElementById(id); };
 
-    /* ---------- Header border once the page scrolls ---------- */
-    var header = document.querySelector(".site-header");
-    function onScroll() {
-        header.classList.toggle("is-scrolled", window.scrollY > 8);
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    /* ---------- Mobile menu ---------- */
-    var toggle = document.querySelector(".menu-toggle");
-    var nav = document.getElementById("site-nav");
-    var toggleLabel = toggle.querySelector(".menu-toggle-label");
-
-    function setMenu(open) {
-        toggle.setAttribute("aria-expanded", String(open));
-        nav.classList.toggle("is-open", open);
-        toggleLabel.textContent = open ? "Close" : "Menu";
-    }
-    toggle.addEventListener("click", function () {
-        setMenu(toggle.getAttribute("aria-expanded") !== "true");
-    });
-    nav.addEventListener("click", function (e) {
-        if (e.target.closest("a")) setMenu(false);
-    });
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-            setMenu(false);
-            toggle.focus();
-        }
+    /* ---------- The sun: day and dusk ---------- */
+    var sun = $("sun");
+    sun.addEventListener("click", function () {
+        var dusk = document.documentElement.classList.toggle("dusk");
+        $("sun-greeting").textContent = dusk ? "Добра вечер" : "Добар ден";
+        $("sun-hint").textContent = dusk ? "Good evening" : "Good day";
+        sun.setAttribute("aria-label", dusk
+            ? "Добра вечер, good evening. Raise the sun"
+            : "Добар ден, good day. Set the sun");
+        document.querySelector('meta[name="theme-color"]').content = dusk ? "#13202A" : "#D5E6E9";
     });
 
-    /* ---------- Stock ledger demo ----------
+    /* ---------- Stockroom demo ----------
        Same idea as the real KLIG system: stock is never stored,
        it is the sum of IN movements minus the sum of OUT movements. */
-    var rowsEl = document.getElementById("ledger-rows");
-    var totalEl = document.getElementById("ledger-total");
-
-    var startingMoves = [
+    var SHELF_MAX = 40;
+    var START = [
         { type: "in", doc: "Goods receipt", qty: 24 },
         { type: "out", doc: "Invoice", qty: 4 },
         { type: "out", doc: "Shop sale", qty: 1 }
     ];
-    var moves = startingMoves.slice();
-    var receiptNo = 2;
-    var saleNo = 2;
+    var BATTERY =
+        '<rect x="5" width="7" height="6" rx="1.5" fill="#13202A"/>' +
+        '<rect x="22" width="7" height="6" rx="1.5" fill="#13202A"/>' +
+        '<rect y="4" width="34" height="24" rx="4" fill="currentColor"/>' +
+        '<path d="M6 16h6M22 16h6M25 13v6" style="stroke: var(--mark)" stroke-width="2" stroke-linecap="round"/>';
+    var moves = START.slice();
+    var nextNo = 2;
 
     function stockOnHand() {
         return moves.reduce(function (sum, m) {
@@ -54,97 +38,104 @@
         }, 0);
     }
 
-    function render(highlightNewest) {
-        rowsEl.innerHTML = "";
-        for (var i = moves.length - 1; i >= 0; i--) {
-            var m = moves[i];
-            var tr = document.createElement("tr");
-            if (highlightNewest && i === moves.length - 1) tr.className = "is-new";
-            tr.innerHTML =
-                '<td><span class="move move-' + m.type + '">' + m.type.toUpperCase() + "</span></td>" +
-                "<td>" + m.doc + "</td>" +
-                '<td class="num">' + (m.type === "in" ? "+" : "−") + m.qty + "</td>";
-            rowsEl.appendChild(tr);
+    function renderStock(newUnits, note) {
+        var total = stockOnHand();
+        var shelf = "";
+        for (var i = 0; i < total; i++) {
+            shelf += '<svg class="battery' + (i >= total - newUnits ? " is-new" : "") +
+                '" viewBox="0 0 34 28">' + BATTERY + "</svg>";
         }
-        totalEl.textContent = stockOnHand();
-        if (highlightNewest) {
-            totalEl.classList.remove("is-bumped");
-            void totalEl.offsetWidth; // restart the animation
-            totalEl.classList.add("is-bumped");
-        }
+        $("shelf").innerHTML = shelf;
+        $("stock-total").textContent = total;
+        $("stock-note").textContent = note;
+        $("ledger-rows").innerHTML = moves.slice(-4).reverse().map(function (m) {
+            var isIn = m.type === "in";
+            return "<tr><td>" + (isIn ? "In" : "Out") + "</td><td>" + m.doc +
+                '</td><td class="num">' + (isIn ? "+" : "−") + m.qty + "</td></tr>";
+        }).join("");
     }
 
-    document.querySelector(".ledger-actions").addEventListener("click", function (e) {
+    $("stock-actions").addEventListener("click", function (e) {
         var btn = e.target.closest("button[data-move]");
         if (!btn) return;
-        var action = btn.getAttribute("data-move");
+        var action = btn.dataset.move;
 
-        if (action === "in") {
-            moves.push({ type: "in", doc: "Goods receipt #" + receiptNo++, qty: 10 });
-        } else if (action === "out") {
-            if (stockOnHand() < 2) {
-                totalEl.textContent = stockOnHand();
-                btn.textContent = "Not enough stock";
-                setTimeout(function () { btn.textContent = "Sell 2"; }, 1400);
+        if (action === "reset") {
+            moves = START.slice();
+            nextNo = 2;
+            renderStock(0, "Back to the start.");
+        } else if (action === "in") {
+            if (stockOnHand() + 10 > SHELF_MAX) {
+                $("stock-note").textContent = "The shelf is full. Sell a few first.";
                 return;
             }
-            moves.push({ type: "out", doc: "Shop sale #" + saleNo++, qty: 2 });
+            moves.push({ type: "in", doc: "Goods receipt #" + nextNo++, qty: 10 });
+            renderStock(10, "Ten new batteries on the shelf.");
         } else {
-            moves = startingMoves.slice();
-            receiptNo = 2;
-            saleNo = 2;
-            render(false);
-            return;
+            if (stockOnHand() < 2) {
+                $("stock-note").textContent = "Not enough stock. Receive a delivery first.";
+                return;
+            }
+            moves.push({ type: "out", doc: "Shop sale #" + nextNo++, qty: 2 });
+            renderStock(0, "Two sold. The history and the shelf still match.");
         }
-        render(true);
     });
+    renderStock(0, "Press a button and watch the shelf.");
 
-    render(false);
+    /* ---------- Skill filter ---------- */
+    $("filters").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-filter]");
+        if (!btn) return;
+        var project = btn.dataset.filter;
+        $("filters").querySelectorAll("button").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+        });
+        $("skill-groups").classList.toggle("is-filtered", project !== "");
+        $("skill-groups").querySelectorAll("li").forEach(function (li) {
+            li.classList.toggle("is-lit", project !== "" && li.dataset.in === project);
+        });
+    });
 
     /* ---------- Contact form: opens the visitor's email app ---------- */
-    var form = document.getElementById("contact-form");
-    var errorEl = document.getElementById("form-error");
     var TO = "ivosardzovski@hotmail.com";
+    var HINT = "This opens your email app with the message filled in.";
+    var messageEl = $("cf-message");
+    var subjectEl = $("cf-subject");
+    var noteEl = $("form-note");
+    var suggested = ""; // last text we filled in, so we never overwrite the visitor's own words
 
-    form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var fields = form.querySelectorAll("input, textarea");
-        var firstInvalid = null;
+    function setError(text) {
+        noteEl.textContent = text || HINT;
+        noteEl.classList.toggle("is-error", Boolean(text));
+        messageEl.setAttribute("aria-invalid", String(Boolean(text)));
+    }
 
-        fields.forEach(function (f) {
-            var ok = f.checkValidity();
-            f.setAttribute("aria-invalid", ok ? "false" : "true");
-            if (!ok && !firstInvalid) firstInvalid = f;
-        });
-
-        if (firstInvalid) {
-            var label = form.querySelector('label[for="' + firstInvalid.id + '"]').textContent;
-            errorEl.textContent = firstInvalid.type === "email" && firstInvalid.value
-                ? "Enter a valid email address, like name@example.com."
-                : "Fill in “" + label + "” to send your message.";
-            errorEl.hidden = false;
-            firstInvalid.focus();
-            return;
+    $("service-grid").addEventListener("click", function (e) {
+        var card = e.target.closest("a[data-subject]");
+        if (!card) return;
+        subjectEl.value = card.dataset.subject;
+        if (!messageEl.value.trim() || messageEl.value === suggested) {
+            messageEl.value = suggested = card.dataset.message;
         }
-        errorEl.hidden = true;
-
-        var el = form.elements;
-        var name = el.namedItem("name").value.trim();
-        var email = el.namedItem("email").value.trim();
-        var subject = el.namedItem("subject").value.trim() || "Message from your portfolio";
-        var body = el.namedItem("message").value.trim() + "\n\n" + name + "\n" + email;
-
-        window.location.href = "mailto:" + TO +
-            "?subject=" + encodeURIComponent(subject) +
-            "&body=" + encodeURIComponent(body);
+        setError("");
     });
 
-    form.addEventListener("input", function (e) {
-        if (e.target.getAttribute("aria-invalid") === "true" && e.target.checkValidity()) {
-            e.target.setAttribute("aria-invalid", "false");
+    messageEl.addEventListener("input", function () { setError(""); });
+
+    $("contact-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var message = messageEl.value.trim();
+        if (!message) {
+            setError("Write a short message first.");
+            messageEl.focus();
+            return;
         }
+        var name = $("cf-name").value.trim();
+        window.location.href = "mailto:" + TO +
+            "?subject=" + encodeURIComponent(subjectEl.value.trim() || "Message from your portfolio") +
+            "&body=" + encodeURIComponent(message + (name ? "\n\n" + name : ""));
     });
 
     /* ---------- Footer year ---------- */
-    document.getElementById("year").textContent = new Date().getFullYear();
+    $("year").textContent = new Date().getFullYear();
 })();

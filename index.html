@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ivo Sardzovski-Teovski, developer and web designer in Skopje</title>
     <meta name="description" content="Ivo Sardzovski-Teovski is a final-year computer science student in Skopje who designs websites and builds full-stack business software.">
-    <meta name="theme-color" content="#F1F4F3">
+    <meta name="theme-color" content="#D5E6E9">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ivo Sardzovski-Teovski">
@@ -17,241 +17,203 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" id="top">
+    <header class="site-header sky" id="top">
         <div class="wrap header-inner">
             <a class="wordmark" href="#top">Ivo Sardzovski-Teovski</a>
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-                <span class="menu-toggle-label">Menu</span>
-                <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-            <nav class="site-nav" id="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="#work">Work</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li><a class="nav-cv" href="images/IvoCV.png" download="Ivo-Sardzovski-Teovski-CV.png">Download CV</a></li>
-                </ul>
+            <nav class="site-nav" aria-label="Main">
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+                <a class="nav-cv lift" href="Ivo-Sardzovski-Teovski-CV.pdf" aria-label="Open my CV (PDF)">CV</a>
             </nav>
         </div>
     </header>
 
     <main id="main">
         <!-- Hero -->
-        <section class="hero" aria-labelledby="hero-name">
+        <section class="hero sky" aria-labelledby="hero-name">
             <div class="wrap hero-grid">
                 <div class="hero-text">
-                    <h1 class="hero-name" id="hero-name">
-                        <span class="line"><span>Ivo</span></span>
-                        <span class="line"><span>Sardzovski-</span></span>
-                        <span class="line"><span>Teovski</span></span>
-                    </h1>
-                    <p class="hero-lede">I'm a final-year computer science student in Skopje. I design websites and build full-stack apps, including the invoicing and stock software my company, KLIG, runs on every day.</p>
+                    <h1 class="hero-name" id="hero-name">Ivo<br>Sardzovski-<br>Teovski</h1>
+                    <p class="lede">I design websites and build full-stack apps, including the invoicing and stock software my company, KLIG, runs on every day. Final-year computer science student in Skopje.</p>
                     <div class="hero-actions">
-                        <a class="btn btn-primary" href="#work">See my work</a>
-                        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+                        <a class="btn btn-sun lift" href="#work">See my work</a>
+                        <a class="btn btn-line lift" href="#contact">Get in touch</a>
                     </div>
                 </div>
-                <figure class="hero-photo">
-                    <img src="images/ivo-lake.webp" width="880" height="1173" alt="Ivo standing on a rocky lakeshore at sunset, wearing a white t-shirt">
-                </figure>
+                <div class="hero-photo">
+                    <img src="images/ivo-barcelona.webp" width="591" height="814" alt="Ivo in a white polo shirt, talking on the phone at a terrace table in Barcelona at night">
+                    <button class="sun" id="sun" type="button" aria-label="Добар ден, good day. Set the sun">
+                        <span class="sun-greeting" id="sun-greeting" lang="mk">Добар ден</span>
+                        <span class="sun-hint" id="sun-hint">Good day</span>
+                    </button>
+                </div>
             </div>
+            <svg class="waves" aria-hidden="true" viewBox="0 0 1280 110" preserveAspectRatio="none">
+                <path d="M0 46 C160 10 320 10 480 42 S800 78 960 44 S1180 12 1280 36 V110 H0Z" fill="#6F98A6"/>
+                <path d="M0 72 C180 40 340 44 520 70 S860 98 1020 70 S1200 44 1280 60 V110 H0Z" fill="#42606F"/>
+                <path d="M0 94 C200 68 380 74 560 92 S900 112 1060 92 S1220 76 1280 86 V111 H0Z" fill="#1D3A48"/>
+            </svg>
         </section>
 
         <!-- Work -->
-        <section class="section work" id="work" aria-labelledby="work-title">
+        <section class="work" id="work" aria-labelledby="work-title">
             <div class="wrap">
-                <h2 class="section-title" id="work-title">Work</h2>
-
-                <article class="project-feature">
-                    <div class="project-feature-text">
-                        <h3 class="project-title">KLIG business system</h3>
-                        <p class="project-summary">Invoicing, stock and point-of-sale software for KLIG, a company that sells car batteries to businesses and individuals. I built it from scratch, and it has been in daily use for over half a year.</p>
+                <div class="split">
+                    <div>
+                        <h2 id="work-title">I wrote the system KLIG runs on</h2>
+                        <p class="lede">KLIG sells car batteries to businesses and individuals. I built its invoicing, stock and point-of-sale software from scratch, and it has been in daily use for over half a year.</p>
                         <ul class="feature-list">
-                            <li>Fiscal invoices for companies and individuals, with cancellations (storno) that keep a full audit trail</li>
-                            <li>Point of sale for walk-in customers, with a daily turnover report in Excel for the accountant</li>
-                            <li>Goods receipts and consignment stock placed with partner shops</li>
-                            <li>A dashboard that brings invoices, shop sales and consignment cash into one revenue view</li>
-                            <li>Automatic database backups</li>
+                            <li><strong>Invoices.</strong> Fiscal invoices for companies and individuals, with cancellations (storno) that keep a full audit trail.</li>
+                            <li><strong>Shop counter.</strong> Point of sale for walk-in customers, with a daily turnover report in Excel for the accountant.</li>
+                            <li><strong>Stock.</strong> Goods receipts, and consignment stock placed with partner shops.</li>
+                            <li><strong>Overview.</strong> One revenue view for invoices, shop sales and consignment cash, plus automatic database backups.</li>
                         </ul>
-                        <ul class="stack" aria-label="Built with">
-                            <li>React</li><li>TypeScript</li><li>Vite</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Electron</li>
-                        </ul>
-                        <p class="project-note">The code is private because the system runs a real company.</p>
+                        <p class="small-print">React, TypeScript, Vite, Node.js, Express, PostgreSQL and Electron. The code is private because the system runs a real company.</p>
                     </div>
 
-                    <div class="ledger" aria-labelledby="ledger-title">
-                        <div class="ledger-head">
-                            <h4 class="ledger-title" id="ledger-title">How stock works in KLIG</h4>
-                            <p class="ledger-intro">Nobody types the stock number in. Every delivery and sale is saved as a movement, and the quantity on hand is everything that came in minus everything that went out, so it always matches the history.</p>
+                    <div class="stockroom">
+                        <h3>Run the stockroom yourself</h3>
+                        <p class="stockroom-intro">Nobody types the stock number in. It is everything that came in minus everything that went out.</p>
+                        <div class="stock-total">
+                            <span>74 Ah car battery,<br>in stock</span>
+                            <output id="stock-total" aria-live="polite">19</output>
                         </div>
-                        <div class="ledger-body">
-                            <div class="ledger-total">
-                                <span class="ledger-total-label">74 Ah car battery, in stock</span>
-                                <output class="ledger-total-value" id="ledger-total" aria-live="polite">19</output>
-                            </div>
-                            <table class="ledger-table">
-                                <caption class="visually-hidden">Stock movements, newest first</caption>
-                                <thead>
-                                    <tr><th scope="col">Movement</th><th scope="col">Document</th><th scope="col" class="num">Qty</th></tr>
-                                </thead>
-                                <tbody id="ledger-rows"></tbody>
-                            </table>
-                            <div class="ledger-actions">
-                                <button type="button" class="btn btn-small" data-move="in">Receive 10</button>
-                                <button type="button" class="btn btn-small" data-move="out">Sell 2</button>
-                                <button type="button" class="btn btn-small btn-quiet" data-move="reset">Reset</button>
-                            </div>
+                        <div class="shelf" id="shelf" aria-hidden="true"></div>
+                        <div class="stock-actions" id="stock-actions">
+                            <button type="button" class="btn btn-sun lift" data-move="in">Receive 10</button>
+                            <button type="button" class="btn btn-ink lift" data-move="out">Sell 2</button>
+                            <button type="button" class="btn btn-quiet lift" data-move="reset">Reset</button>
                         </div>
+                        <p class="stock-note" id="stock-note" role="status">Press a button and watch the shelf.</p>
+                        <table class="ledger">
+                            <caption class="visually-hidden">Latest stock movements, newest first</caption>
+                            <thead>
+                                <tr><th scope="col">Movement</th><th scope="col">Document</th><th scope="col" class="num">Qty</th></tr>
+                            </thead>
+                            <tbody id="ledger-rows"></tbody>
+                        </table>
                     </div>
-                </article>
+                </div>
 
-                <div class="project-list">
-                    <article class="project">
-                        <div class="project-meta"><span class="status">In progress</span></div>
-                        <h3 class="project-title">FinKompas</h3>
-                        <p>A mobile app my team is building for the National Bank of North Macedonia (NBRM) hackathon in December 2026.</p>
+                <div class="projects">
+                    <article class="project project-sun">
+                        <div class="project-top">
+                            <span class="project-tag">In progress, December 2026</span>
+                            <svg aria-hidden="true" width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="49" fill="none" stroke="#13202A" stroke-width="5"/><path d="M52 12v8M52 84v8M12 52h8M84 52h8" stroke="#13202A" stroke-width="4" stroke-linecap="round"/><g class="needle"><path d="M74 28 60 60 44 44Z" fill="#13202A"/><path d="M30 76 44 44 60 60Z" fill="#F1F4F3"/></g></svg>
+                        </div>
+                        <div>
+                            <h3>FinKompas</h3>
+                            <p>A mobile app my team is building for the National Bank of North Macedonia (NBRM) hackathon.</p>
+                        </div>
                     </article>
-                    <article class="project">
-                        <div class="project-meta">
-                            <img class="avatar" src="images/nikola-arsov.webp" width="240" height="241" alt="">
-                            <span>Built with Nikola Arsov</span>
+                    <article class="project project-sky">
+                        <div class="project-top">
+                            <span class="project-tag">Team project</span>
+                            <svg aria-hidden="true" width="128" height="104" viewBox="0 0 128 104"><rect x="3" y="3" width="122" height="98" rx="14" fill="#F1F4F3" stroke="#13202A" stroke-width="5"/><path d="M3 28h122" stroke="#13202A" stroke-width="5"/><circle cx="18" cy="16" r="3.5" fill="#13202A"/><circle cx="30" cy="16" r="3.5" fill="#13202A"/><path d="M20 46h44M20 60h34" stroke="#13202A" stroke-width="7" stroke-linecap="round"/><rect x="17" y="74" width="32" height="13" rx="6.5" fill="#F2B135"/><rect x="76" y="42" width="34" height="45" rx="7" fill="#42606F"/></svg>
                         </div>
-                        <h3 class="project-title">SEMOS Education website</h3>
-                        <p>The main website for SEMOS Education, designed and coded together with Nikola Arsov.</p>
+                        <div>
+                            <h3>SEMOS Education</h3>
+                            <p>The main website for SEMOS Education, designed and coded in a team of two.</p>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
         <!-- About -->
-        <section class="section about" id="about" aria-labelledby="about-title">
-            <div class="wrap">
-                <h2 class="section-title" id="about-title">About</h2>
-                <div class="about-grid">
-                    <figure class="about-photo">
-                        <img src="images/ivo-portrait.webp" width="900" height="1040" alt="Ivo in a white shirt, black waistcoat and tie, taking a mirror photo against black marble" loading="lazy">
-                    </figure>
-                    <div class="about-text">
-                        <p class="about-lead">I learn by building. After web design and game &amp; app design academies, I wanted to make something people actually depend on, so I wrote the system my company uses to invoice, sell and track stock.</p>
-                        <p>I like the place where design and engineering meet: a clear interface on top of data that has to be right. I'm finishing my computer science degree at University American College Skopje and looking for work where I can keep doing both.</p>
-
-                        <dl class="now">
-                            <div><dt>Studying</dt><dd>BSc Computer Science, University American College Skopje, final year</dd></div>
-                            <div><dt>Building</dt><dd>The KLIG business system</dd></div>
-                            <div><dt>Next up</dt><dd>FinKompas, NBRM hackathon, December 2026</dd></div>
-                            <div><dt>Based in</dt><dd>Skopje, North Macedonia</dd></div>
-                        </dl>
-                    </div>
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="wrap about-grid">
+                <img class="about-photo" src="images/ivo-paris.webp" width="632" height="814" alt="Black and white photo of Ivo in a dark shirt, with the Eiffel Tower lit up behind him" loading="lazy">
+                <div>
+                    <h2 id="about-title">I learn by building</h2>
+                    <p class="lede">After web design and game and app design academies, I wanted to make something people actually depend on. So I wrote the system my company uses to invoice, sell and track stock.</p>
+                    <p>I like the place where design and engineering meet: a clear interface on top of data that has to be right. I'm finishing my degree and looking for work where I can keep doing both.</p>
+                    <dl class="facts">
+                        <div><dt>Studying</dt><dd>BSc Computer Science, University American College Skopje</dd></div>
+                        <div><dt>Based in</dt><dd>Skopje, North Macedonia</dd></div>
+                    </dl>
                 </div>
-
-                <h3 class="subhead">What I can do for you</h3>
-                <ul class="services">
-                    <li>
-                        <h4>Websites</h4>
-                        <p>Design and front end for business and personal sites, from first layout to launch.</p>
-                    </li>
-                    <li>
-                        <h4>Business software</h4>
-                        <p>Full-stack tools for invoices, stock and sales: the kind of app a company runs on.</p>
-                    </li>
-                    <li>
-                        <h4>Apps and games</h4>
-                        <p>Trained at a game and app design academy, where I built both.</p>
-                    </li>
-                    <li>
-                        <h4>Advertising</h4>
-                        <p>Ad creatives and social media campaigns for local businesses.</p>
-                    </li>
-                </ul>
             </div>
         </section>
 
-        <!-- Skills -->
-        <section class="section skills" id="skills" aria-labelledby="skills-title">
+        <!-- Services: each card starts the contact message -->
+        <section class="services" aria-labelledby="services-title">
             <div class="wrap">
-                <h2 class="section-title" id="skills-title">Skills</h2>
-                <div class="skill-groups">
-                    <div class="skill-group">
-                        <h3>Front end</h3>
-                        <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li></ul>
+                <h2 id="services-title">What can I build for you?</h2>
+                <p class="lede">Pick one and I'll start the message for you.</p>
+                <div class="service-grid" id="service-grid">
+                    <a class="service service-ink lift" href="#contact" data-subject="A website" data-message="Hi Ivo, I'd like a website for "><strong>Websites</strong><span>Design and front end for business and personal sites, from first layout to launch.</span></a>
+                    <a class="service service-lake lift" href="#contact" data-subject="Business software" data-message="Hi Ivo, I'd like software that helps us with "><strong>Business software</strong><span>Full-stack tools for invoices, stock and sales: the kind a company runs on.</span></a>
+                    <a class="service service-sky lift" href="#contact" data-subject="An app or game" data-message="Hi Ivo, I have an idea for an app or game: "><strong>Apps and games</strong><span>Trained at a game and app design academy, where I built both.</span></a>
+                    <a class="service service-paper lift" href="#contact" data-subject="Advertising" data-message="Hi Ivo, I'd like ads for "><strong>Advertising</strong><span>Ad creatives and social media campaigns for local businesses.</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills: data-in names the project each skill was used in -->
+        <section class="skills" id="skills" aria-labelledby="skills-title">
+            <div class="wrap">
+                <div class="skills-head">
+                    <h2 id="skills-title">My toolbox</h2>
+                    <div class="filters" id="filters" role="group" aria-label="Highlight skills by project">
+                        <button type="button" class="filter lift" data-filter="" aria-pressed="true">Everything</button>
+                        <button type="button" class="filter lift" data-filter="klig" aria-pressed="false">Used in KLIG</button>
+                        <button type="button" class="filter lift" data-filter="site" aria-pressed="false">Used on this site</button>
                     </div>
-                    <div class="skill-group">
-                        <h3>Back end</h3>
-                        <ul><li>Node.js</li><li>Express</li><li>PHP</li><li>REST APIs</li></ul>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Databases</h3>
-                        <ul><li>PostgreSQL</li><li>MySQL</li></ul>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Desktop and tools</h3>
-                        <ul><li>Electron</li><li>Vite</li><li>Git and GitHub</li></ul>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Design and more</h3>
-                        <ul><li>Web design</li><li>Game and app design</li><li>Social media ads</li><li>Microsoft 365</li></ul>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Languages</h3>
-                        <ul><li>Macedonian, native</li><li>English, fluent</li></ul>
-                    </div>
+                </div>
+                <div class="skill-groups" id="skill-groups">
+                    <div class="skill-group"><h3>Front end</h3><ul><li data-in="site">HTML</li><li data-in="site">CSS</li><li data-in="site">JavaScript</li><li data-in="klig">TypeScript</li><li data-in="klig">React</li></ul></div>
+                    <div class="skill-group"><h3>Back end</h3><ul><li data-in="klig">Node.js</li><li data-in="klig">Express</li><li>PHP</li><li>REST APIs</li></ul></div>
+                    <div class="skill-group"><h3>Databases</h3><ul><li data-in="klig">PostgreSQL</li><li>MySQL</li></ul></div>
+                    <div class="skill-group"><h3>Desktop and tools</h3><ul><li data-in="klig">Electron</li><li data-in="klig">Vite</li><li data-in="site">Git and GitHub</li></ul></div>
+                    <div class="skill-group"><h3>Design and more</h3><ul><li data-in="site">Web design</li><li>Game and app design</li><li>Social media ads</li><li>Microsoft 365</li></ul></div>
+                    <div class="skill-group"><h3>Languages</h3><ul><li>Macedonian, native</li><li>English, fluent</li></ul></div>
                 </div>
             </div>
         </section>
 
         <!-- Contact -->
-        <section class="section contact" id="contact" aria-labelledby="contact-title">
-            <div class="wrap contact-grid">
-                <div class="contact-info">
-                    <h2 class="section-title" id="contact-title">Contact</h2>
-                    <p>Have a project, an internship or a question? Write to me and I'll get back to you.</p>
-                    <a class="contact-email" href="mailto:ivosardzovski@hotmail.com">ivosardzovski@<wbr>hotmail.com</a>
-                    <p class="contact-place">Skopje, North Macedonia</p>
-                    <a class="btn btn-light" href="images/IvoCV.png" download="Ivo-Sardzovski-Teovski-CV.png">Download CV</a>
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="wrap split">
+                <div>
+                    <h2 class="contact-title" id="contact-title">Let's make something</h2>
+                    <p class="lede">Have a project, an internship or a question? Write to me and I'll get back to you.</p>
+                    <a class="contact-email" href="mailto:ivosardzovski@hotmail.com">ivosardzovski@hotmail.com</a>
                 </div>
-
                 <form class="contact-form" id="contact-form" novalidate>
-                    <div class="field-row">
-                        <div class="field">
-                            <label for="cf-name">Your name</label>
-                            <input id="cf-name" name="name" type="text" autocomplete="name" required>
-                        </div>
-                        <div class="field">
-                            <label for="cf-email">Your email</label>
-                            <input id="cf-email" name="email" type="email" autocomplete="email" required>
-                        </div>
+                    <div class="field">
+                        <label for="cf-name">Your name</label>
+                        <input id="cf-name" name="name" type="text" autocomplete="name">
                     </div>
                     <div class="field">
-                        <label for="cf-subject">Subject</label>
+                        <label for="cf-subject">What is it about?</label>
                         <input id="cf-subject" name="subject" type="text">
                     </div>
                     <div class="field">
                         <label for="cf-message">Message</label>
-                        <textarea id="cf-message" name="message" rows="6" required></textarea>
+                        <textarea id="cf-message" name="message" rows="5" required aria-describedby="form-note"></textarea>
                     </div>
-                    <p class="form-error" id="form-error" role="alert" hidden></p>
                     <div class="form-actions">
-                        <button class="btn btn-accent" type="submit">Send by email</button>
-                        <p class="form-hint">This opens your email app with the message filled in.</p>
+                        <button class="btn btn-sun lift" type="submit">Send by email</button>
+                        <p class="form-note" id="form-note" role="status">This opens your email app with the message filled in.</p>
                     </div>
                 </form>
             </div>
-
-            <footer class="site-footer">
-                <div class="wrap footer-inner">
-                    <p>&copy; <span id="year">2026</span> Ivo Sardzovski-Teovski</p>
-                    <p><a href="https://github.com/IvoT7/IvoT7">Source on GitHub</a></p>
-                </div>
-            </footer>
         </section>
     </main>
 
-    <script src="script.js" defer></script>
+    <footer class="footer-bar">
+        <div class="wrap site-footer">
+            <span>&copy; <span id="year">2026</span> Ivo Sardzovski-Teovski</span>
+            <a href="https://github.com/IvoT7/IvoT7">Source on GitHub</a>
+        </div>
+    </footer>
 </body>
 </html>

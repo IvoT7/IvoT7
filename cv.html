@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Ivo Sardzovski-Teovski, CV</title>
+    <!-- Source of Ivo-Sardzovski-Teovski-CV.pdf: open in Chrome, print, save as PDF (A4, background graphics on). -->
+    <style>
+        @font-face { font-family: "Geologica"; src: url("fonts/geologica-latin.woff2") format("woff2"); font-weight: 100 900; }
+        @page { size: A4; margin: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { width: 210mm; min-height: 290mm; margin: 0 auto; font: 350 9.8pt/1.45 "Geologica", "Segoe UI", sans-serif; color: #13202A; background: #fff; }
+        a { color: inherit; text-decoration: none; }
+        ul { list-style: none; }
+        h1, h2, h3 { font-variation-settings: "SHRP" 100; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 10mm; padding: 10mm 16mm; background: #1D3A48; color: #F1F4F3; }
+        h1 { font-size: 31pt; font-weight: 850; line-height: 0.98; letter-spacing: -0.04em; }
+        header p { margin-top: 4mm; font-size: 12pt; }
+        .portrait { flex: none; width: 34mm; height: 34mm; border-radius: 50%; border: 1.2mm solid #F2B135; background: url("images/ivo-cv.jpg") center / cover; }
+        .contact { display: flex; flex-wrap: wrap; gap: 1mm 7mm; padding: 3.5mm 16mm; background: #F2B135; font-weight: 550; font-size: 9.5pt; }
+        main { padding: 8mm 16mm 0; }
+        section { display: grid; grid-template-columns: 34mm 1fr; gap: 6mm; padding: 4mm 0; border-top: 0.3mm solid #B4C3C8; }
+        section:first-child { border-top: 0; padding-top: 0; }
+        h2 { font-size: 12.5pt; font-weight: 750; line-height: 1.3; }
+        h3 { font-size: 12pt; font-weight: 700; line-height: 1.3; }
+        .meta { color: #42606F; }
+        .entry + .entry { margin-top: 3.5mm; }
+        .points { margin-top: 1.5mm; }
+        .points li { position: relative; padding-left: 4.5mm; }
+        .points li::before { content: ""; position: absolute; left: 0; top: 2mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: #F2B135; }
+        .skills div { display: grid; grid-template-columns: 38mm 1fr; }
+        .skills dt { color: #42606F; }
+        .skills dd { font-weight: 500; }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Ivo Sardzovski-<br>Teovski</h1>
+            <p>Full-stack developer and web designer</p>
+        </div>
+        <div class="portrait" role="img" aria-label="Portrait of Ivo"></div>
+    </header>
+    <div class="contact">
+        <a href="mailto:ivosardzovski@hotmail.com">ivosardzovski@hotmail.com</a>
+        <a href="https://ivot7.github.io/IvoT7/">ivot7.github.io/IvoT7</a>
+        <a href="https://github.com/IvoT7">github.com/IvoT7</a>
+        <span>Skopje, North Macedonia</span>
+    </div>
+    <main>
+        <section>
+            <h2>Profile</h2>
+            <p>Final-year computer science student who designs websites and builds full-stack business software. I wrote the invoicing, stock and point-of-sale system my company runs on every day. Looking for work that combines clear interfaces with data that has to be right.</p>
+        </section>
+        <section>
+            <h2>Projects</h2>
+            <div>
+                <div class="entry">
+                    <h3>KLIG business system</h3>
+                    <p class="meta">React, TypeScript, Vite, Node.js, Express, PostgreSQL, Electron</p>
+                    <ul class="points">
+                        <li>Built from scratch for KLIG, a car battery company, and in daily use for over half a year</li>
+                        <li>Fiscal invoices for companies and individuals, with cancellations that keep a full audit trail</li>
+                        <li>Point of sale with a daily turnover report in Excel for the accountant</li>
+                        <li>Stock calculated from movements, including goods receipts and consignment at partner shops</li>
+                        <li>Revenue dashboard and automatic database backups</li>
+                    </ul>
+                </div>
+                <div class="entry">
+                    <h3>FinKompas</h3>
+                    <p class="meta">Team project, in progress, December 2026</p>
+                    <p>Mobile app for the National Bank of North Macedonia (NBRM) hackathon.</p>
+                </div>
+                <div class="entry">
+                    <h3>SEMOS Education website</h3>
+                    <p class="meta">Team project</p>
+                    <p>The main website for SEMOS Education, designed and coded in a team of two.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Education</h2>
+            <div>
+                <div class="entry">
+                    <h3>BSc Computer Science</h3>
+                    <p class="meta">University American College Skopje, final year</p>
+                </div>
+                <div class="entry">
+                    <h3>Academies</h3>
+                    <p class="meta">Web design; game and app design</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Skills</h2>
+            <dl class="skills">
+                <div><dt>Front end</dt><dd>HTML, CSS, JavaScript, TypeScript, React</dd></div>
+                <div><dt>Back end</dt><dd>Node.js, Express, PHP, REST APIs</dd></div>
+                <div><dt>Databases</dt><dd>PostgreSQL, MySQL</dd></div>
+                <div><dt>Desktop and tools</dt><dd>Electron, Vite, Git and GitHub</dd></div>
+                <div><dt>Design and more</dt><dd>Web, game and app design, social media ads, Microsoft 365</dd></div>
+            </dl>
+        </section>
+        <section>
+            <h2>Languages</h2>
+            <p>Macedonian, native. English, fluent.</p>
+        </section>
+    </main>
+</body>
+</html>

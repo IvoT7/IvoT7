@@ -8,16 +8,18 @@ I'm a final-year computer science student at University American College Skopje.
 
 ## What's on the site
 
-- **Work**: the KLIG business system, with a small interactive demo of how its stock is calculated from movements; FinKompas, my team's entry for the NBRM hackathon; and the SEMOS Education website.
-- **About**: who I am, what I'm working on now, and what I can build for you.
-- **Skills**: front end, back end, databases, tools and languages.
-- **Contact**: email, CV download and a message form that opens your email app.
+- **Hero**: press the sun to switch between day and dusk.
+- **Work**: the KLIG business system, with a small stockroom you can run yourself; FinKompas, my team's entry for the NBRM hackathon; and the SEMOS Education website.
+- **About**: who I am and what I'm looking for.
+- **Services**: pick one and the contact message is started for you.
+- **Skills**: filter them by the project they were used in.
+- **Contact**: email, CV and a message form that opens your email app.
 
 ## Built with
 
 - Plain **HTML, CSS and JavaScript**, with no frameworks and no build step
 - **Geologica** typeface, self-hosted in `fonts/` (SIL Open Font License)
-- Responsive layout with CSS Grid and container query units
+- Responsive layout with CSS Grid, Flexbox and fluid type
 - Accessible by default: skip link, visible keyboard focus, labelled form fields, and reduced motion respected
 - Hosted for free on **GitHub Pages**
 
@@ -27,10 +29,12 @@ I'm a final-year computer science student at University American College Skopje.
 IvoT7/
 ├── index.html        page content
 ├── style.css         all styling (colours and type sizes are at the top)
-├── script.js         mobile menu, stock demo, contact form
+├── script.js         day/dusk sun, stock demo, skill filter, contact form
+├── cv.html           source of the CV
+├── Ivo-Sardzovski-Teovski-CV.pdf
 ├── favicon.svg       browser tab icon
 ├── fonts/            Geologica font files and licence
-└── images/           photos, CV and social preview image
+└── images/           photos and social preview image
 ```
 
 ## Run it locally
