@@ -1,4 +1,4 @@
-# Ivo Sardzovski-Teovski · Portfolio
+# Ivo Sardzoski-Teovski · Portfolio
 
 My personal portfolio website, live at **[ivot7.github.io/IvoT7](https://ivot7.github.io/IvoT7/)**.
 
@@ -61,4 +61,4 @@ git push
 - Email: [ivosardzovski@hotmail.com](mailto:ivosardzovski@hotmail.com)
 - Location: Skopje, North Macedonia
 
-© 2026 Ivo Sardzovski-Teovski
+© 2026 Ivo Sardzoski-Teovski
