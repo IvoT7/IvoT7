@@ -5,11 +5,11 @@ How the portfolio at **[ivot7.github.io/IvoT7](https://ivot7.github.io/IvoT7/)**
 ## What's on the site
 
 - **Hero**: press the sun to switch between day and dusk.
-- **Work**: the KLIG business system, with a small stockroom you can run yourself; FinKompas, my team's entry for the NBRM hackathon; and the SEMOS Education website.
+- **Work**: the KLIG business system, with a small stockroom you can run yourself; ViralNet, an epidemic simulator built with Konstantin Pandilovski; FinKompas, my team's entry for the NBRM hackathon; and the SEMOS Education website.
 - **About**: who I am and what I'm looking for.
 - **Services**: pick one and the contact message is started for you.
 - **Skills**: filter them by the project they were used in.
-- **Contact**: email address and a message form that opens your email app.
+- **Contact**: email address, LinkedIn and GitHub links, and a message form that opens your email app.
 
 ## Built with
 

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ivo Sardzoski-Teovski, developer and web designer in Skopje</title>
+    <title>Ivo Sardzoski-Teovski, full-stack developer and web designer in Skopje</title>
     <meta name="description" content="Ivo Sardzoski-Teovski is a final-year computer science student in Skopje who designs websites and builds full-stack business software.">
     <meta name="theme-color" content="#D5E6E9">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ivo Sardzoski-Teovski">
-    <meta property="og:description" content="Developer and web designer in Skopje. Websites, business software, apps.">
+    <meta property="og:description" content="Full-stack developer and web designer in Skopje. Websites, business software, apps.">
     <meta property="og:url" content="https://ivot7.github.io/IvoT7/">
     <meta property="og:image" content="https://ivot7.github.io/IvoT7/images/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -103,9 +103,22 @@
                 </div>
 
                 <div class="projects">
+                    <article class="project project-wide">
+                        <div class="project-body">
+                            <span class="project-tag">Team project, version 1.2</span>
+                            <h3>ViralNet</h3>
+                            <p>An epidemic simulator I'm building with Konstantin Pandilovski. Test an outbreak in the simulation lab, lead the country through a crisis on a 3D map, or play Virus against Ministry in real time.</p>
+                            <p class="small-print">Angular, TypeScript, NestJS and PostgreSQL. My part is the simulation engine, the lab, the COVID-19 data page, the server base and the hosting.</p>
+                            <div class="project-links">
+                                <a class="btn btn-sun lift" href="https://viralnet-mk.onrender.com">Open ViralNet</a>
+                                <a class="btn btn-line lift" href="https://github.com/IvoT7/viralnet-2.0">See the code</a>
+                            </div>
+                        </div>
+                        <img src="images/viralnet-map.webp" width="1190" height="793" alt="ViralNet's 3D map of the country: columns over 20 cities show active infections, tallest in Skopje, with travel routes between the cities" loading="lazy">
+                    </article>
                     <article class="project project-sun">
                         <div class="project-top">
-                            <span class="project-tag">In progress, December 2026</span>
+                            <span class="project-tag">Team project, in progress</span>
                             <svg aria-hidden="true" width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="49" fill="none" stroke="#13202A" stroke-width="5"/><path d="M52 12v8M52 84v8M12 52h8M84 52h8" stroke="#13202A" stroke-width="4" stroke-linecap="round"/><g class="needle"><path d="M74 28 60 60 44 44Z" fill="#13202A"/><path d="M30 76 44 44 60 60Z" fill="#F1F4F3"/></g></svg>
                         </div>
                         <div>
@@ -157,7 +170,7 @@
             </div>
         </section>
 
-        <!-- Skills: data-in names the project each skill was used in -->
+        <!-- Skills: data-in names the projects each skill was used in, separated by spaces -->
         <section class="skills" id="skills" aria-labelledby="skills-title">
             <div class="wrap">
                 <div class="skills-head">
@@ -165,14 +178,15 @@
                     <div class="filters" id="filters" role="group" aria-label="Highlight skills by project">
                         <button type="button" class="filter lift" data-filter="" aria-pressed="true">Everything</button>
                         <button type="button" class="filter lift" data-filter="klig" aria-pressed="false">Used in KLIG</button>
+                        <button type="button" class="filter lift" data-filter="viralnet" aria-pressed="false">Used in ViralNet</button>
                         <button type="button" class="filter lift" data-filter="site" aria-pressed="false">Used on this site</button>
                     </div>
                 </div>
                 <div class="skill-groups" id="skill-groups">
-                    <div class="skill-group"><h3>Front end</h3><ul><li data-in="site">HTML</li><li data-in="site">CSS</li><li data-in="site">JavaScript</li><li data-in="klig">TypeScript</li><li data-in="klig">React</li></ul></div>
-                    <div class="skill-group"><h3>Back end</h3><ul><li data-in="klig">Node.js</li><li data-in="klig">Express</li><li>PHP</li><li>REST APIs</li></ul></div>
-                    <div class="skill-group"><h3>Databases</h3><ul><li data-in="klig">PostgreSQL</li><li>MySQL</li></ul></div>
-                    <div class="skill-group"><h3>Desktop and tools</h3><ul><li data-in="klig">Electron</li><li data-in="klig">Vite</li><li data-in="site">Git and GitHub</li></ul></div>
+                    <div class="skill-group"><h3>Front end</h3><ul><li data-in="site viralnet">HTML</li><li data-in="site viralnet">CSS</li><li data-in="site klig">JavaScript</li><li data-in="klig viralnet">TypeScript</li><li data-in="klig">React</li><li data-in="viralnet">Angular</li></ul></div>
+                    <div class="skill-group"><h3>Back end</h3><ul><li data-in="klig viralnet">Node.js</li><li data-in="klig">Express</li><li data-in="viralnet">NestJS</li><li>PHP</li><li data-in="klig viralnet">REST APIs</li></ul></div>
+                    <div class="skill-group"><h3>Databases</h3><ul><li data-in="klig viralnet">PostgreSQL</li><li>MySQL</li></ul></div>
+                    <div class="skill-group"><h3>Desktop and tools</h3><ul><li data-in="klig">Electron</li><li data-in="klig">Vite</li><li data-in="site klig viralnet">Git and GitHub</li></ul></div>
                     <div class="skill-group"><h3>Design and more</h3><ul><li data-in="site">Web design</li><li>Game and app design</li><li>Social media ads</li><li>Microsoft 365</li></ul></div>
                     <div class="skill-group"><h3>Languages</h3><ul><li>Macedonian, native</li><li>English, fluent</li></ul></div>
                 </div>
@@ -186,6 +200,10 @@
                     <h2 class="contact-title" id="contact-title">Let's make something</h2>
                     <p class="lede">Have a project, an internship or a question? Write to me and I'll get back to you.</p>
                     <a class="contact-email" href="mailto:ivosardzovski@hotmail.com">ivosardzovski@hotmail.com</a>
+                    <div class="contact-links">
+                        <a href="https://www.linkedin.com/in/ivo7/">LinkedIn</a>
+                        <a href="https://github.com/IvoT7">GitHub</a>
+                    </div>
                 </div>
                 <form class="contact-form" id="contact-form" novalidate>
                     <div class="field">
