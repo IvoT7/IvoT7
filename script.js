@@ -92,7 +92,7 @@
         });
         $("skill-groups").classList.toggle("is-filtered", project !== "");
         $("skill-groups").querySelectorAll("li").forEach(function (li) {
-            li.classList.toggle("is-lit", project !== "" && li.dataset.in === project);
+            li.classList.toggle("is-lit", project !== "" && (li.dataset.in || "").split(" ").indexOf(project) !== -1);
         });
     });
 
